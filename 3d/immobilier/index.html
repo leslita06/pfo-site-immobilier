@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PFO Immobilier · Éco quartier en 3D</title>
+<meta name="description" content="Parcourez l'éco quartier de PFO Immobilier à Abidjan en 3D : 41 villas, 84 appartements, un canal de 80 m et une marina. Choisissez un étage, un lot, et demandez à être rappelé.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#14213F">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="common/common.css"><style>:root{--banH:0px}.ban{display:none!important}</style>
+<link rel="modulepreload" href="common/lib/three.module.min.js">
+<link rel="modulepreload" href="common/lib/three.core.min.js">
+<style>:root{--acc:#B08D57}</style>
+<script type="importmap">{"imports":{"three":"./common/lib/three.module.min.js","three/addons/":"./common/lib/addons/"}}</script>
+</head>
+<body>
+<div class="app">
+  <div class="ban"><i class="dot"></i><span class="txt"><b>À intégrer sur pfoafrica.com</b><span class="long"> · module 3D de la page PFO Immobilier</span></span><button id="b-embed">Code d'intégration</button></div>
+  <header class="top">
+    <img class="logo" src="common/img/pfo-immobilier.svg" alt="PFO Immobilier" width="126" height="34">
+    <div class="t"><b>L'éco quartier en 3D</b><small>Villas et appartements · Abidjan</small></div>
+  </header>
+  <div class="main">
+    <div class="stage" id="stage">
+      <canvas id="c" aria-label="Maquette 3D de l'éco quartier"></canvas>
+      <div class="fabs">
+        <button class="fab" id="f-dispo" aria-label="Disponibilités" title="Disponibilités"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="6"/><path d="M8 2v12M2 8h12"/></svg>Disponibilités</button>
+        <button class="fab" id="f-turn" aria-label="Rotation" title="Rotation"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M13 8a5 5 0 1 1-1.5-3.6M13 2v3h-3"/></svg>Rotation</button>
+        <button class="fab" id="f-home" aria-label="Vue d'ensemble" title="Vue d'ensemble"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 7.5 8 2l6 5.5M4 6.5V14h8V6.5"/></svg>Vue d'ensemble</button>
+      </div>
+      <div class="hint" id="hint">Faites tourner la maquette · touchez un étage ou une villa</div>
+      <div class="load" id="load"><div><i></i>Chargement de la maquette…</div></div>
+      <div class="filmcap"><img src="common/img/logo-pfoafrica-white.svg" alt=""><b>L'éco quartier</b><span>41 villas · 84 appartements · un canal de 80 m et sa marina</span></div>
+    </div>
+    <aside class="panel"><div class="pin" id="panel"></div></aside>
+  </div>
+</div>
+
+<div class="modal" id="m-call">
+  <div class="mbox">
+    <button class="x" aria-label="Fermer">×</button>
+    <h3>Être rappelé</h3>
+    <p id="call-ref">Un conseiller PFO Immobilier vous rappelle.</p>
+    <form id="call-form">
+      <label for="c-nom">Nom et prénom</label><input id="c-nom" required autocomplete="name">
+      <label for="c-tel">Téléphone</label><input id="c-tel" required type="tel" autocomplete="tel" placeholder="+225 …">
+      <label for="c-cr">Créneau préféré</label>
+      <select id="c-cr"><option>Matin (8 h – 12 h)</option><option>Après-midi (12 h – 17 h)</option><option>Fin de journée (17 h – 19 h)</option></select>
+      <button class="btn" type="submit">Envoyer ma demande</button>
+      <a class="btn ghost" href="tel:+2252722220665">Appeler le +225 27 22 22 06 65</a>
+    </form>
+    <div class="ok-msg" id="call-ok">Votre messagerie s'ouvre avec la demande prête à partir vers PFO Immobilier.</div>
+  </div>
+</div>
+<script type="module" src="main.js"></script>
+</body>
+</html>
